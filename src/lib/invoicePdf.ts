@@ -327,4 +327,5 @@ export function downloadBillPdf(bill: Bill, shop: Shop): string {
 
 export function openBillPdf(bill: Bill, shop: Shop): void {
   const url = buildBillPdf(bill, shop).output('bloburl')
-  
+  window.open(url, '_blank')
+}

@@ -33,11 +33,7 @@ export default function BillsPage({ bills, onNew, onOpen, onDownload, onWhatsApp
       <div className="page-head">
         <div>
           <h1>Bills</h1>
-          <p className="sub">Saved on this device.</p>
         </div>
-        <button className="btn btn-primary" onClick={onNew}>
-          New bill
-        </button>
       </div>
 
       <div className="stats">

@@ -15,7 +15,7 @@ interface Props {
   onGoBills: () => void
 }
 
-const PURITIES = ['24K', '22K', '18K', '14K', 'Silver 925']
+const PURITIES = ['24K', '22K', '18K', 'Silver']
 
 export default function BillForm({ shop, nextNumber, onCreate, onDownload, onWhatsApp, onGoBills }: Props) {
   const [draft, setDraft] = useState<Draft>(() =>
@@ -51,7 +51,8 @@ export default function BillForm({ shop, nextNumber, onCreate, onDownload, onWha
       return
     }
     setErrors([])
-    const bill = draftToBill(draft)
+    const ready = draft.number.trim() ? draft : { ...draft, number: nextNumber }
+    const bill = draftToBill(ready)
     onCreate(bill, send)
     setResult({ bill, sent: send })
   }
@@ -136,8 +137,12 @@ export default function BillForm({ shop, nextNumber, onCreate, onDownload, onWha
             <legend>Bill details</legend>
             <div className="fields">
               <label className="field">
-                <span>Bill no.</span>
-                <input value={draft.number} onChange={(e) => set('number', e.target.value)} />
+                <span>Bill no. (optional)</span>
+                <input
+                  value={draft.number}
+                  onChange={(e) => set('number', e.target.value)}
+                  placeholder="Auto"
+                />
               </label>
               <label className="field">
                 <span>Date</span>
@@ -155,14 +160,6 @@ export default function BillForm({ shop, nextNumber, onCreate, onDownload, onWha
                     </option>
                   ))}
                 </select>
-              </label>
-              <label className="field">
-                <span>Gold rate (₹ / g)</span>
-                <input
-                  value={draft.goldRate}
-                  onChange={(e) => set('goldRate', e.target.value)}
-                  inputMode="decimal"
-                />
               </label>
             </div>
           </fieldset>
@@ -275,15 +272,6 @@ export default function BillForm({ shop, nextNumber, onCreate, onDownload, onWha
                   onChange={(e) => set('amountPaid', e.target.value)}
                   inputMode="decimal"
                   placeholder="0.00"
-                />
-              </label>
-              <label className="field span-all">
-                <span>Note on bill (optional)</span>
-                <textarea
-                  rows={2}
-                  value={draft.notes}
-                  onChange={(e) => set('notes', e.target.value)}
-                  placeholder="Hallmark certificate enclosed."
                 />
               </label>
             </div>

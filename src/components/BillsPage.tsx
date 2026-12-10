@@ -55,9 +55,11 @@ export default function BillsPage({ bills, onNew, onOpen, onDownload, onWhatsApp
         <div className="toolbar">
           <input
             className="search"
+            type="search"
+            aria-label="Search bills"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by bill no., name or phone"
+            placeholder="Search by number, name or phone"
           />
         </div>
       )}

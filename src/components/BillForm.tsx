@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import type { Bill, PaymentMode, Shop } from '../types'
+import type { Bill, MakingType, PaymentMode, Shop } from '../types'
 import type { Draft, DraftItem } from '../lib/draft'
 import { draftToBill, emptyDraft, newItem, toBillItem, validateDraft } from '../lib/draft'
 import { money } from '../lib/format'
@@ -67,7 +67,6 @@ export default function BillForm({ shop, nextNumber, onCreate, onDownload, onWha
     return (
       <section className="page">
         <div className="done-card">
-          <span className="done-badge">✓</span>
           <h1>Bill {result.bill.number} created</h1>
           <p className="sub">
             {money(billTotals(result.bill).total)} · {result.bill.customer.name}
@@ -100,9 +99,7 @@ export default function BillForm({ shop, nextNumber, onCreate, onDownload, onWha
     <section className="page">
       <div className="page-head">
         <div>
-          <p className="eyebrow">New invoice</p>
           <h1>Create a bill</h1>
-          <p className="sub">Fill the details and check the preview on the right.</p>
         </div>
         <div className="head-total">
           <span>Bill total</span>
@@ -224,12 +221,24 @@ export default function BillForm({ shop, nextNumber, onCreate, onDownload, onWha
                     />
                   </label>
                   <label className="field">
-                    <span>Making charge (₹)</span>
+                    <span>Making type</span>
+                    <select
+                      value={item.makingType}
+                      onChange={(e) =>
+                        patchItem(item.id, { makingType: e.target.value as MakingType })
+                      }
+                    >
+                      <option value="amount">Amount (₹)</option>
+                      <option value="percent">Percent (%)</option>
+                    </select>
+                  </label>
+                  <label className="field">
+                    <span>{item.makingType === 'percent' ? 'Making (%)' : 'Making charge (₹)'}</span>
                     <input
                       value={item.making}
                       onChange={(e) => patchItem(item.id, { making: e.target.value })}
                       inputMode="decimal"
-                      placeholder="0.00"
+                      placeholder={item.makingType === 'percent' ? '0' : '0.00'}
                     />
                   </label>
                 </div>
@@ -296,10 +305,6 @@ export default function BillForm({ shop, nextNumber, onCreate, onDownload, onWha
               Create &amp; download only
             </button>
           </div>
-          <p className="hint">
-            The PDF downloads on its own. WhatsApp then opens with a ready message for the customer. Attach the
-            PDF in the chat and press send.
-          </p>
         </div>
 
         <aside className="builder-preview">

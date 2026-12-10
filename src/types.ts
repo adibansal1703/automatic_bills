@@ -1,4 +1,5 @@
 export type PaymentMode = 'Cash' | 'UPI' | 'Bank Transfer'
+export type MakingType = 'amount' | 'percent'
 
 export interface BillItem {
   description: string
@@ -6,6 +7,7 @@ export interface BillItem {
   netWeight: number
   rate: number
   making: number
+  makingType: MakingType
 }
 
 export interface Bill {

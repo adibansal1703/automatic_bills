@@ -1,4 +1,4 @@
-import type { Bill, BillItem, PaymentMode } from '../types'
+import type { Bill, BillItem, MakingType, PaymentMode } from '../types'
 import { num, today } from './format'
 
 export interface DraftItem {
@@ -8,6 +8,7 @@ export interface DraftItem {
   netWeight: string
   rate: string
   making: string
+  makingType: MakingType
 }
 
 export interface Draft {
@@ -31,6 +32,7 @@ export const newItem = (goldRate: number): DraftItem => ({
   netWeight: '',
   rate: String(goldRate || ''),
   making: '',
+  makingType: 'amount',
 })
 
 export function emptyDraft(prefix: string, goldRate: number, taxRate: number): Draft {
@@ -56,6 +58,7 @@ export function toBillItem(d: DraftItem): BillItem {
     netWeight: num(d.netWeight),
     rate: num(d.rate),
     making: num(d.making),
+    makingType: d.makingType ?? 'amount',
   }
 }
 

@@ -413,12 +413,6 @@ main {
   margin-top: 4px;
 }
 
-.hint {
-  margin: 10px 0 0;
-  font-size: 12px;
-  color: var(--muted);
-}
-
 .alert {
   background: rgba(200, 164, 159, 0.2);
   border: 1px solid var(--pink);

@@ -57,8 +57,8 @@ export default function InvoicePreview({ bill, shop }: Props) {
             <th>#</th>
             <th>Description</th>
             <th>Purity</th>
-            <th>Weight g</th>
-            <th>Rate/g</th>
+            <th className="num">Weight g</th>
+            <th className="num">Rate/g</th>
             <th className="num">Making</th>
             <th className="num">Amount</th>
           </tr>
@@ -71,6 +71,9 @@ export default function InvoicePreview({ bill, shop }: Props) {
                 <td className="muted">{index + 1}</td>
                 <td>
                   <span className="sheet-item-name">{item.description || 'Item'}</span>
+                  {item.makingType === 'percent' && item.making > 0 && (
+                    <span className="sheet-item-sub">Making {item.making}% of metal</span>
+                  )}
                 </td>
                 <td>{item.purity || '—'}</td>
                 <td className="num">{weight(item.netWeight)}</td>

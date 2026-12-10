@@ -75,7 +75,6 @@ export default function App() {
         {view.name === 'bills' && (
           <BillsPage
             bills={bills}
-            shop={shop}
             onNew={() => setView({ name: 'new' })}
             onOpen={(id) => setView({ name: 'detail', id })}
             onDownload={download}
@@ -120,7 +119,6 @@ export default function App() {
         <span>
           {shop.name} · {shop.phone}
         </span>
-        <span>Bills are stored in this browser.</span>
       </footer>
 
       {settingsOpen && (

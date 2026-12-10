@@ -167,7 +167,9 @@ export function buildBillPdf(bill: Bill, shop: Shop): jsPDF {
   bill.items.forEach((item, index) => {
     const a = itemAmounts(item)
     const descLines = doc.splitTextToSize(item.description || 'Item', COLS[1].w - 10) as string[]
-    const rowH = Math.max(26, descLines.length * 9.5 + 14)
+    const showPercent = item.makingType === 'percent' && item.making > 0
+    const lineCount = descLines.length + (showPercent ? 1 : 0)
+    const rowH = Math.max(26, lineCount * 9.5 + 14)
 
     if (y + rowH > BOTTOM) {
       doc.addPage()
@@ -181,6 +183,12 @@ export function buildBillPdf(bill: Bill, shop: Shop): jsPDF {
     doc.setFontSize(8.4)
     doc.setTextColor(INK[0], INK[1], INK[2])
     descLines.forEach((line, i) => doc.text(line, colX(1) + 5, firstBaseline + i * 9.5))
+    if (showPercent) {
+      doc.setFont('helvetica', 'normal')
+      doc.setFontSize(6.8)
+      doc.setTextColor(MUTED[0], MUTED[1], MUTED[2])
+      doc.text(`Making ${item.making}% of metal`, colX(1) + 5, firstBaseline + descLines.length * 9.5)
+    }
 
     cellText(doc, item.purity || '-', 2, firstBaseline, 8, false, INK_SOFT)
     cellText(doc, weight(item.netWeight), 3, firstBaseline, 8, false, INK_SOFT)

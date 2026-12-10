@@ -1,18 +1,17 @@
 import { useMemo, useState } from 'react'
-import type { Bill, Shop } from '../types'
+import type { Bill } from '../types'
 import { billStatus, billTotals } from '../lib/calc'
 import { formatDate, money } from '../lib/format'
 
 interface Props {
   bills: Bill[]
-  shop: Shop
   onNew: () => void
   onOpen: (id: string) => void
   onDownload: (bill: Bill) => void
   onWhatsApp: (bill: Bill) => void
 }
 
-export default function BillsPage({ bills, shop, onNew, onOpen, onDownload, onWhatsApp }: Props) {
+export default function BillsPage({ bills, onNew, onOpen, onDownload, onWhatsApp }: Props) {
   const [query, setQuery] = useState('')
 
   const filtered = useMemo(() => {

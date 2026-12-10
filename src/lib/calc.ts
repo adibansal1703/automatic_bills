@@ -23,7 +23,8 @@ export function itemAmounts(item: BillItem): ItemAmounts {
   const net = Number(item.netWeight) || 0
   const rate = Number(item.rate) || 0
   const metal = net * rate
-  const making = Number(item.making) || 0
+  const entered = Number(item.making) || 0
+  const making = item.makingType === 'percent' ? (metal * entered) / 100 : entered
   return {
     metal: r2(metal),
     making: r2(making),

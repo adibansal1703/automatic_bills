@@ -17,7 +17,7 @@ export function billMessage(bill: Bill, shop: Shop): string {
     `Hello ${name},`,
     `Thank you for shopping at ${shop.name}.`,
     '',
-    `*Invoice ${bill.number}*`,
+    ...(bill.number ? [`*Invoice ${bill.number}*`] : []),
     `Date: ${formatDate(bill.date)}`,
     ...bill.items.map((i) => `• ${i.description || 'Item'} - ${money(itemAmounts(i).total)}`),
     '',

@@ -35,9 +35,9 @@ export const newItem = (goldRate: number): DraftItem => ({
   makingType: 'amount',
 })
 
-export function emptyDraft(prefix: string, goldRate: number, taxRate: number): Draft {
+export function emptyDraft(goldRate: number, taxRate: number): Draft {
   return {
-    number: prefix,
+    number: '',
     date: today(),
     customerName: '',
     customerPhone: '',
@@ -70,7 +70,7 @@ export function draftToBill(draft: Draft): Bill {
       typeof crypto !== 'undefined' && 'randomUUID' in crypto
         ? crypto.randomUUID()
         : `b-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-    number: draft.number.trim() || 'INV-0001',
+    number: draft.number.trim(),
     date: draft.date || today(),
     createdAt: new Date().toISOString(),
     customer: {

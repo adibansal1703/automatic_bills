@@ -85,7 +85,7 @@ export default function BillsPage({ bills, onNew, onOpen, onDownload, onWhatsApp
             return (
               <li className="bill-row" key={bill.id}>
                 <button className="bill-main" onClick={() => onOpen(bill.id)}>
-                  <span className="bill-no">{bill.number}</span>
+                  <span className="bill-no">{bill.number || '—'}</span>
                   <span className="bill-customer">
                     {bill.customer.name}
                     <small>

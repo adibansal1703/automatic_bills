@@ -27,11 +27,9 @@ export interface Bill {
 
 export interface Shop {
   name: string
-  tagline: string
   address: string
   phone: string
   gstin: string
-  countryCode: string
   billPrefix: string
   taxRate: number
   goldRate: number

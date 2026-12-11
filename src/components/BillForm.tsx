@@ -2,13 +2,12 @@ import { useMemo, useState } from 'react'
 import type { Bill, MakingType, PaymentMode, Shop } from '../types'
 import type { Draft, DraftItem } from '../lib/draft'
 import { draftToBill, emptyDraft, newItem, toBillItem, validateDraft } from '../lib/draft'
-import { money } from '../lib/format'
+import { money, num } from '../lib/format'
 import { billTotals, itemAmounts } from '../lib/calc'
 import InvoicePreview from './InvoicePreview'
 
 interface Props {
   shop: Shop
-  nextNumber: string
   onCreate: (bill: Bill, send: boolean) => void
   onDownload: (bill: Bill) => void
   onWhatsApp: (bill: Bill) => void
@@ -17,10 +16,8 @@ interface Props {
 
 const PURITIES = ['24K', '22K', '18K', 'Silver']
 
-export default function BillForm({ shop, nextNumber, onCreate, onDownload, onWhatsApp, onGoBills }: Props) {
-  const [draft, setDraft] = useState<Draft>(() =>
-    emptyDraft(nextNumber, shop.goldRate, shop.taxRate),
-  )
+export default function BillForm({ shop, onCreate, onDownload, onWhatsApp, onGoBills }: Props) {
+  const [draft, setDraft] = useState<Draft>(() => emptyDraft(shop.goldRate, shop.taxRate))
   const [errors, setErrors] = useState<string[]>([])
   const [result, setResult] = useState<{ bill: Bill; sent: boolean } | null>(null)
 
@@ -38,6 +35,16 @@ export default function BillForm({ shop, nextNumber, onCreate, onDownload, onWha
   const addItem = () =>
     setDraft((d) => ({ ...d, items: [...d.items, newItem(Number(d.goldRate) || 0)] }))
 
+  const setAmountPaid = (value: string) =>
+    setDraft((d) => {
+      const subtotal = d.items.reduce((sum, item) => sum + itemAmounts(toBillItem(item)).total, 0)
+      const gross = subtotal * (1 + (num(d.taxRate) || 0) / 100)
+      const paid = num(value)
+      const diff = Math.round((gross - paid) * 100) / 100
+      const discount = paid > 0 && diff > 0 ? String(diff) : '0'
+      return { ...d, amountPaid: value, billDiscount: discount }
+    })
+
   const removeItem = (id: string) =>
     setDraft((d) => ({
       ...d,
@@ -51,8 +58,7 @@ export default function BillForm({ shop, nextNumber, onCreate, onDownload, onWha
       return
     }
     setErrors([])
-    const ready = draft.number.trim() ? draft : { ...draft, number: nextNumber }
-    const bill = draftToBill(ready)
+    const bill = draftToBill(draft)
     onCreate(bill, send)
     setResult({ bill, sent: send })
   }
@@ -60,7 +66,7 @@ export default function BillForm({ shop, nextNumber, onCreate, onDownload, onWha
   function startAnother() {
     setResult(null)
     setErrors([])
-    setDraft(emptyDraft(nextNumber, shop.goldRate, shop.taxRate))
+    setDraft(emptyDraft(shop.goldRate, shop.taxRate))
   }
 
   if (result) {
@@ -68,7 +74,7 @@ export default function BillForm({ shop, nextNumber, onCreate, onDownload, onWha
     return (
       <section className="page">
         <div className="done-card">
-          <h1>Bill {result.bill.number} created</h1>
+          <h1>{result.bill.number ? `Bill ${result.bill.number} created` : 'Bill created'}</h1>
           <p className="sub">
             {money(billTotals(result.bill).total)} · {result.bill.customer.name}
           </p>
@@ -141,7 +147,6 @@ export default function BillForm({ shop, nextNumber, onCreate, onDownload, onWha
                 <input
                   value={draft.number}
                   onChange={(e) => set('number', e.target.value)}
-                  placeholder="Auto"
                 />
               </label>
               <label className="field">
@@ -258,18 +263,10 @@ export default function BillForm({ shop, nextNumber, onCreate, onDownload, onWha
                 />
               </label>
               <label className="field">
-                <span>GST (%)</span>
-                <input
-                  value={draft.taxRate}
-                  onChange={(e) => set('taxRate', e.target.value)}
-                  inputMode="decimal"
-                />
-              </label>
-              <label className="field">
                 <span>Amount paid (₹)</span>
                 <input
                   value={draft.amountPaid}
-                  onChange={(e) => set('amountPaid', e.target.value)}
+                  onChange={(e) => setAmountPaid(e.target.value)}
                   inputMode="decimal"
                   placeholder="0.00"
                 />

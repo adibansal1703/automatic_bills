@@ -23,7 +23,7 @@ export default function BillDetail({ bill, shop, onBack, onDownload, onWhatsApp,
           <button className="link-btn back" onClick={onBack}>
             ← All bills
           </button>
-          <h1>{bill.number}</h1>
+          <h1>{bill.number || 'Bill'}</h1>
           <p className="sub">
             {bill.customer.name} · {formatDate(bill.date)} · {money(totals.total)}{' '}
             <span className={`pill pill-${status.toLowerCase()}`}>{status}</span>
@@ -39,7 +39,12 @@ export default function BillDetail({ bill, shop, onBack, onDownload, onWhatsApp,
           <button
             className="btn btn-danger"
             onClick={() => {
-              if (window.confirm(`Delete bill ${bill.number}? This cannot be undone.`)) onDelete(bill.id)
+              if (
+                window.confirm(
+                  `Delete ${bill.number ? `bill ${bill.number}` : 'this bill'}? This cannot be undone.`,
+                )
+              )
+                onDelete(bill.id)
             }}
           >
             Delete

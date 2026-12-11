@@ -18,21 +18,10 @@ export default function SettingsModal({ shop, onClose, onSave }: Props) {
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-head">
           <h2>Shop details</h2>
-          <button className="icon-btn" onClick={onClose}>
-            Close
-          </button>
         </div>
         <p className="sub">These details print on every invoice.</p>
 
         <div className="fields">
-          <label className="field">
-            <span>Shop name</span>
-            <input value={form.name} onChange={(e) => set('name', e.target.value)} />
-          </label>
-          <label className="field">
-            <span>Tagline</span>
-            <input value={form.tagline} onChange={(e) => set('tagline', e.target.value)} />
-          </label>
           <label className="field span-all">
             <span>Address</span>
             <input value={form.address} onChange={(e) => set('address', e.target.value)} />
@@ -42,20 +31,12 @@ export default function SettingsModal({ shop, onClose, onSave }: Props) {
             <input value={form.phone} onChange={(e) => set('phone', e.target.value)} />
           </label>
           <label className="field">
-            <span>GSTIN</span>
+            <span>GSTIN (optional)</span>
             <input value={form.gstin} onChange={(e) => set('gstin', e.target.value)} />
           </label>
           <label className="field">
-            <span>Bill prefix</span>
+            <span>Bill prefix (optional)</span>
             <input value={form.billPrefix} onChange={(e) => set('billPrefix', e.target.value)} />
-          </label>
-          <label className="field">
-            <span>Country code</span>
-            <input
-              value={form.countryCode}
-              onChange={(e) => set('countryCode', e.target.value)}
-              inputMode="numeric"
-            />
           </label>
           <label className="field">
             <span>Default GST (%)</span>

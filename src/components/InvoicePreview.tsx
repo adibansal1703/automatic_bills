@@ -12,15 +12,21 @@ export default function InvoicePreview({ bill, shop }: Props) {
 
   return (
     <div className="sheet">
+      <div className="sheet-bg" aria-hidden="true" />
       <header className="sheet-head">
         <div className="sheet-head-left">
-          <h2 className="sheet-shop">{shop.name || 'Jewellery'}</h2>
-          {shop.tagline && <p className="sheet-tagline">{shop.tagline}</p>}
-          {shop.address && <p className="sheet-line">{shop.address}</p>}
-          <p className="sheet-line">
-            {shop.phone}
-            {shop.gstin ? `  ·  GSTIN ${shop.gstin}` : ''}
-          </p>
+          <span className="logo-mark sheet-logo" aria-hidden="true" />
+          <div>
+            <h2 className="sheet-shop">{shop.name || 'Jewellery'}</h2>
+            {shop.address && <p className="sheet-line">{shop.address}</p>}
+            {(shop.phone || shop.gstin) && (
+              <p className="sheet-line">
+                {shop.phone}
+                {shop.phone && shop.gstin ? '  ·  ' : ''}
+                {shop.gstin ? `GSTIN ${shop.gstin}` : ''}
+              </p>
+            )}
+          </div>
         </div>
         <div className="sheet-head-right">Tax invoice</div>
       </header>
@@ -32,10 +38,12 @@ export default function InvoicePreview({ bill, shop }: Props) {
           {bill.customer.phone && <p className="sheet-line">{bill.customer.phone}</p>}
         </div>
         <dl className="sheet-facts">
-          <div>
-            <dt>Invoice no.</dt>
-            <dd>{bill.number}</dd>
-          </div>
+          {bill.number && (
+            <div>
+              <dt>Invoice no.</dt>
+              <dd>{bill.number}</dd>
+            </div>
+          )}
           <div>
             <dt>Date</dt>
             <dd>{formatDate(bill.date)}</dd>
@@ -44,10 +52,12 @@ export default function InvoicePreview({ bill, shop }: Props) {
             <dt>Payment</dt>
             <dd>{bill.paymentMode}</dd>
           </div>
-          <div>
-            <dt>Gold rate</dt>
-            <dd>{plainMoney(bill.goldRate)} /g</dd>
-          </div>
+          {bill.goldRate > 0 && (
+            <div>
+              <dt>Gold rate</dt>
+              <dd>{plainMoney(bill.goldRate)} /g</dd>
+            </div>
+          )}
         </dl>
       </div>
 
@@ -106,20 +116,16 @@ export default function InvoicePreview({ bill, shop }: Props) {
             <span>Subtotal</span>
             <span>{plainMoney(totals.subtotal)}</span>
           </div>
+          <div className="row">
+            <span>GST @ {bill.taxRate}%</span>
+            <span>{plainMoney(totals.tax)}</span>
+          </div>
           {totals.billDiscount > 0 && (
             <div className="row">
               <span>Bill discount</span>
               <span>− {plainMoney(totals.billDiscount)}</span>
             </div>
           )}
-          <div className="row">
-            <span>Taxable value</span>
-            <span>{plainMoney(totals.taxable)}</span>
-          </div>
-          <div className="row">
-            <span>GST @ {bill.taxRate}%</span>
-            <span>{plainMoney(totals.tax)}</span>
-          </div>
           <div className="row total">
             <span>Total</span>
             <span>{money(totals.total)}</span>
@@ -136,7 +142,7 @@ export default function InvoicePreview({ bill, shop }: Props) {
       </div>
 
       <footer className="sheet-foot">
-        <p>{shop.terms}</p>
+        {shop.terms && <p>{shop.terms}</p>}
         <span>Thank you for your visit.</span>
       </footer>
     </div>

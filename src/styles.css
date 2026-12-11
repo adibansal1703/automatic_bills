@@ -1,15 +1,22 @@
 :root {
-  --creme: #eee4da;
-  --sand: #d8c4ac;
-  --pink: #c8a49f;
-  --wine: #4d0e13;
-  --wine-deep: #3a0a0e;
-  --paper: #fbf7f2;
-  --ink: #2a1a18;
-  --ink-soft: #4a3733;
-  --muted: #7a655f;
-  --line: #dccfc0;
-  --line-soft: #e9dfd3;
+  --creme: #f3e7d6;
+  --sand: #d9c1a0;
+  --pink: #e6d2b8;
+  --wine: #57402e;
+  --wine-deep: #47331f;
+  --gold: #c9a46a;
+  --paper: #e9d6bd;
+  --ink: #4a3524;
+  --ink-soft: #4a3524;
+  --muted: rgba(74, 53, 36, 0.72);
+  --line: rgba(87, 64, 46, 0.26);
+  --line-soft: rgba(87, 64, 46, 0.14);
+  --creme-soft: rgba(243, 231, 214, 0.84);
+  --ink-tint: rgba(87, 64, 46, 0.1);
+  --gold-ring: rgba(201, 164, 106, 0.4);
+  --pink-soft: rgba(230, 210, 184, 0.5);
+  --sand-soft: rgba(217, 193, 160, 0.55);
+  --overlay: rgba(71, 51, 31, 0.55);
   --radius: 3px;
 }
 
@@ -67,7 +74,7 @@ h3 {
   padding: 12px clamp(16px, 4vw, 40px);
   background: var(--wine);
   color: var(--creme);
-  border-bottom: 1px solid var(--wine-deep);
+  border-bottom: 2px solid var(--gold);
 }
 
 .topbar :focus-visible {
@@ -78,6 +85,7 @@ h3 {
 .brand {
   display: flex;
   align-items: center;
+  gap: 10px;
   background: none;
   border: 0;
   padding: 0;
@@ -107,6 +115,24 @@ h3 {
   color: var(--sand);
 }
 
+/* Logo mark: cropped from the artwork, with the cream background removed. */
+.logo-mark {
+  display: block;
+  flex: none;
+  background-image: url('/logo-mark.png');
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+
+/* In the top bar only the monogram shows, so it stays readable when small. */
+.brand-logo {
+  width: 46px;
+  height: 38px;
+  background-size: 100% auto;
+  background-position: 50% 0;
+}
+
 .nav {
   display: flex;
   align-items: center;
@@ -116,7 +142,7 @@ h3 {
 .nav-link {
   background: transparent;
   border: 1px solid transparent;
-  color: rgba(238, 228, 218, 0.8);
+  color: var(--creme-soft);
   padding: 8px 12px;
   border-radius: 4px;
   cursor: pointer;
@@ -127,7 +153,7 @@ h3 {
 
 .nav-link:hover {
   color: var(--creme);
-  background: rgba(238, 228, 218, 0.08);
+  background: rgba(243, 231, 214, 0.14);
 }
 
 .nav-link.active {
@@ -136,7 +162,7 @@ h3 {
 }
 
 .nav-link-ghost {
-  border-color: rgba(238, 228, 218, 0.32);
+  border-color: rgba(243, 231, 214, 0.4);
 }
 
 /* ---------- layout ---------- */
@@ -216,7 +242,7 @@ main {
 }
 
 .btn-primary:hover {
-  background: var(--wine-deep);
+  filter: brightness(1.14);
 }
 
 .btn-ghost {
@@ -237,7 +263,7 @@ main {
 }
 
 .btn-danger:hover {
-  background: rgba(200, 164, 159, 0.22);
+  background: var(--pink-soft);
 }
 
 .btn-dashed {
@@ -297,7 +323,7 @@ main {
 .icon-btn:hover {
   border-color: var(--wine);
   color: var(--wine);
-  background: rgba(77, 14, 19, 0.04);
+  background: rgba(87, 64, 46, 0.06);
 }
 
 /* ---------- cards & fields ---------- */
@@ -341,7 +367,7 @@ main {
 .field textarea,
 .search {
   width: 100%;
-  background: #fff;
+  background: var(--creme);
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: 8px 12px;
@@ -360,7 +386,7 @@ main {
 .field textarea:focus,
 .search:focus {
   border-color: var(--wine);
-  box-shadow: 0 0 0 2px rgba(77, 14, 19, 0.09);
+  box-shadow: 0 0 0 2px var(--gold-ring);
 }
 
 .span-2 {
@@ -431,7 +457,7 @@ main {
 }
 
 .alert {
-  background: rgba(200, 164, 159, 0.2);
+  background: var(--pink-soft);
   border: 1px solid var(--pink);
   border-radius: 2px;
   padding: 10px 14px;
@@ -446,12 +472,27 @@ main {
 
 /* ---------- invoice sheet ---------- */
 .sheet {
-  background: #fff;
+  position: relative;
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 2px;
   overflow: hidden;
   font-size: 10.5px;
   color: var(--ink);
+}
+
+.sheet-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/bill-bg.webp');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.sheet > *:not(.sheet-bg) {
+  position: relative;
 }
 
 .sheet-head {
@@ -463,6 +504,17 @@ main {
   gap: 16px;
 }
 
+.sheet-head-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sheet-logo {
+  width: 48px;
+  height: 48px;
+}
+
 .sheet-shop {
   font-size: 22px;
   color: var(--creme);
@@ -470,18 +522,10 @@ main {
   font-weight: 600;
 }
 
-.sheet-tagline {
-  margin: 5px 0 9px;
-  font-size: 8px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--sand);
-}
-
 .sheet-line {
   margin: 1px 0;
   font-size: 9px;
-  color: rgba(238, 228, 218, 0.78);
+  color: var(--creme-soft);
   line-height: 1.45;
 }
 
@@ -727,7 +771,7 @@ main {
 
 .search {
   max-width: 360px;
-  background: #fff;
+  background: var(--creme);
 }
 
 .bill-list {
@@ -750,8 +794,8 @@ main {
 }
 
 .bill-row:hover {
-  border-color: var(--sand);
-  background: #fff;
+  border-color: var(--gold);
+  background: var(--creme);
 }
 
 .bill-main {
@@ -822,14 +866,14 @@ main {
 }
 
 .pill-partial {
-  background: rgba(216, 196, 172, 0.35);
+  background: var(--sand-soft);
   border-color: var(--sand);
   color: var(--ink-soft);
 }
 
 .pill-unpaid {
-  background: rgba(77, 14, 19, 0.08);
-  border-color: rgba(77, 14, 19, 0.28);
+  background: var(--ink-tint);
+  border-color: rgba(87, 64, 46, 0.38);
   color: var(--wine);
 }
 
@@ -919,7 +963,7 @@ main {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(42, 26, 24, 0.5);
+  background: var(--overlay);
   display: flex;
   align-items: center;
   justify-content: center;

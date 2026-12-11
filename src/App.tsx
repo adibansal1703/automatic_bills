@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Bill, Shop } from './types'
-import { loadBills, loadShop, nextBillNumber, removeBill, saveBill, saveShop } from './lib/storage'
+import { loadBills, loadShop, removeBill, saveBill, saveShop } from './lib/storage'
 import { downloadBillPdf } from './lib/invoicePdf'
 import { billMessage, whatsappLink } from './lib/whatsapp'
 import BillsPage from './components/BillsPage'
@@ -23,7 +23,7 @@ export default function App() {
       window.alert('This bill has no customer phone number.')
       return
     }
-    window.open(whatsappLink(bill.customer.phone, billMessage(bill, shop), shop.countryCode), '_blank')
+    window.open(whatsappLink(bill.customer.phone, billMessage(bill, shop)), '_blank')
   }
 
   function download(bill: Bill) {
@@ -46,6 +46,7 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <button className="brand" onClick={() => setView({ name: 'bills' })}>
+          <span className="logo-mark brand-logo" aria-hidden="true" />
           <span className="brand-text">
             <strong>{shop.name}</strong>
             <small>Billing</small>
@@ -85,7 +86,6 @@ export default function App() {
         {view.name === 'new' && (
           <BillForm
             shop={shop}
-            nextNumber={nextBillNumber(bills, shop.billPrefix)}
             onCreate={createBill}
             onDownload={download}
             onWhatsApp={sendWhatsApp}
@@ -116,9 +116,7 @@ export default function App() {
       </main>
 
       <footer className="foot">
-        <span>
-          {shop.name} · {shop.phone}
-        </span>
+        <span>{shop.phone ? `${shop.name} · ${shop.phone}` : shop.name}</span>
       </footer>
 
       {settingsOpen && (

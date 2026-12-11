@@ -11,7 +11,6 @@ export interface Totals {
   making: number
   subtotal: number
   billDiscount: number
-  taxable: number
   tax: number
   total: number
   balance: number
@@ -46,20 +45,24 @@ export function billTotals(
     subtotal += a.total
   }
 
-  const billDiscount = Number(bill.billDiscount) || 0
-  const taxable = Math.max(0, subtotal - billDiscount)
-  const tax = (taxable * (Number(bill.taxRate) || 0)) / 100
-  const total = taxable + tax
+  // GST is charged on the item total, before any bill discount.
+  const tax = (subtotal * (Number(bill.taxRate) || 0)) / 100
+  const gross = subtotal + tax
   const paid = Number(bill.amountPaid) || 0
+  const enteredDiscount = Number(bill.billDiscount) || 0
+
+  // Any shortfall between the bill total and the amount paid becomes a discount.
+  const shortfall = r2(gross - paid)
+  const billDiscount = paid > 0 && shortfall > 0 ? shortfall : enteredDiscount
+  const total = Math.max(0, r2(gross - billDiscount))
 
   return {
     metal: r2(metal),
     making: r2(making),
     subtotal: r2(subtotal),
     billDiscount: r2(billDiscount),
-    taxable: r2(taxable),
     tax: r2(tax),
-    total: r2(total),
+    total,
     balance: r2(total - paid),
   }
 }

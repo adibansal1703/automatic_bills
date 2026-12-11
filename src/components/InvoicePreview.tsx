@@ -9,6 +9,11 @@ interface Props {
 
 export default function InvoicePreview({ bill, shop }: Props) {
   const totals = billTotals(bill)
+  const contact = [
+    shop.phone,
+    shop.gstin && `GSTIN ${shop.gstin}`,
+    shop.stateCode && `State code ${shop.stateCode}`,
+  ].filter(Boolean)
 
   return (
     <div className="sheet">
@@ -19,13 +24,7 @@ export default function InvoicePreview({ bill, shop }: Props) {
           <div>
             <h2 className="sheet-shop">{shop.name || 'Jewellery'}</h2>
             {shop.address && <p className="sheet-line">{shop.address}</p>}
-            {(shop.phone || shop.gstin) && (
-              <p className="sheet-line">
-                {shop.phone}
-                {shop.phone && shop.gstin ? '  ·  ' : ''}
-                {shop.gstin ? `GSTIN ${shop.gstin}` : ''}
-              </p>
-            )}
+            {contact.length > 0 && <p className="sheet-line">{contact.join('  ·  ')}</p>}
           </div>
         </div>
         <div className="sheet-head-right">Tax invoice</div>

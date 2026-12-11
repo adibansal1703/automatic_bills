@@ -8,6 +8,7 @@ export const defaultShop: Shop = {
   address: '',
   phone: '',
   gstin: '',
+  stateCode: '',
   billPrefix: '',
   taxRate: 3,
   goldRate: 7250,

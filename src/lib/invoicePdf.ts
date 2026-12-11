@@ -178,7 +178,13 @@ export async function buildBillPdf(bill: Bill, shop: Shop): Promise<jsPDF> {
     headY += shown.length * 10
   }
 
-  const contact = [shop.phone, shop.gstin ? `GSTIN: ${shop.gstin}` : ''].filter(Boolean).join('   |   ')
+  const contact = [
+    shop.phone,
+    shop.gstin ? `GSTIN: ${shop.gstin}` : '',
+    shop.stateCode ? `State code: ${shop.stateCode}` : '',
+  ]
+    .filter(Boolean)
+    .join('   |   ')
   if (contact) {
     doc.setFontSize(7.2)
     doc.text(contact, headX, headY + 2)

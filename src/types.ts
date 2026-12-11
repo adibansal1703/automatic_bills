@@ -30,6 +30,7 @@ export interface Shop {
   address: string
   phone: string
   gstin: string
+  stateCode: string
   billPrefix: string
   taxRate: number
   goldRate: number

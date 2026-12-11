@@ -35,6 +35,10 @@ export default function SettingsModal({ shop, onClose, onSave }: Props) {
             <input value={form.gstin} onChange={(e) => set('gstin', e.target.value)} />
           </label>
           <label className="field">
+            <span>State code (optional)</span>
+            <input value={form.stateCode} onChange={(e) => set('stateCode', e.target.value)} />
+          </label>
+          <label className="field">
             <span>Bill prefix (optional)</span>
             <input value={form.billPrefix} onChange={(e) => set('billPrefix', e.target.value)} />
           </label>

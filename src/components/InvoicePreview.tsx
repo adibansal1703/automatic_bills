@@ -51,12 +51,6 @@ export default function InvoicePreview({ bill, shop }: Props) {
             <dt>Payment</dt>
             <dd>{bill.paymentMode}</dd>
           </div>
-          {bill.goldRate > 0 && (
-            <div>
-              <dt>Gold rate</dt>
-              <dd>{plainMoney(bill.goldRate)} /g</dd>
-            </div>
-          )}
         </dl>
       </div>
 

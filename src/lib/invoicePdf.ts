@@ -224,7 +224,6 @@ export async function buildBillPdf(bill: Bill, shop: Shop): Promise<jsPDF> {
   const meta: [string, string][] = []
   if (bill.number) meta.push(['Invoice no.', bill.number])
   meta.push(['Date', formatDate(bill.date)], ['Payment', bill.paymentMode])
-  if (bill.goldRate > 0) meta.push(['Gold rate', `${plainMoney(bill.goldRate)} /g`])
   let rightY = y + 16
   meta.forEach(([label, value]) => {
     doc.setFont('helvetica', 'normal')
